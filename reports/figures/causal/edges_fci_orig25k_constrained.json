@@ -1,0 +1,284 @@
+{
+ "meta": {
+  "rows": 25000,
+  "seed": 245,
+  "variables": [
+   "Sex",
+   "Race",
+   "Age",
+   "Birthplace",
+   "Education",
+   "Marital",
+   "ClassWorker",
+   "Occupation",
+   "Hours",
+   "Income"
+  ],
+  "data": "ACSIncome CA 2018, 25k subsample",
+  "test": "gsq",
+  "alpha": 0.01,
+  "depth": -1,
+  "background_knowledge": true
+ },
+ "edges": [
+  {
+   "source": "Sex",
+   "target": "Education",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Sex",
+   "target": "Marital",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Sex",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Sex",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Sex",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Sex",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Race",
+   "target": "Education",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Race",
+   "target": "Marital",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Race",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Race",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Race",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "Education",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "Marital",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Education",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Marital",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Education",
+   "target": "Marital",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Education",
+   "target": "ClassWorker",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Education",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Education",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Education",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Marital",
+   "target": "Occupation",
+   "type": "bidirected",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Hours",
+   "target": "Marital",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Marital",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Occupation",
+   "type": "bidirected",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Hours",
+   "target": "ClassWorker",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Hours",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Occupation",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Hours",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "orig25k_constrained"
+  }
+ ]
+}
