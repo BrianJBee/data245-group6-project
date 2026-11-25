@@ -1,0 +1,283 @@
+{
+ "meta": {
+  "rows": 25000,
+  "seed": 245,
+  "variables": [
+   "Sex",
+   "Race",
+   "Age",
+   "Birthplace",
+   "Education",
+   "Marital",
+   "ClassWorker",
+   "Occupation",
+   "Hours",
+   "Income"
+  ],
+  "data": "ACSIncome CA 2018, 25k subsample",
+  "background_knowledge": true,
+  "test": "gsq",
+  "alpha": 0.01
+ },
+ "edges": [
+  {
+   "source": "Age",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Age",
+   "target": "Education",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Age",
+   "target": "Hours",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Age",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Age",
+   "target": "Marital",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Age",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Birthplace",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Education",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Hours",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Marital",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Education",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Education",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Hours",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Hours",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Marital",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Marital",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Occupation",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Race",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Race",
+   "target": "Education",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Race",
+   "target": "Hours",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Race",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Race",
+   "target": "Marital",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Sex",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Sex",
+   "target": "Education",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Sex",
+   "target": "Hours",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Sex",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Sex",
+   "target": "Marital",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Sex",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Education",
+   "target": "ClassWorker",
+   "type": "undirected",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Education",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Education",
+   "target": "Marital",
+   "type": "undirected",
+   "method": "pc",
+   "run": "stability_ca2018"
+  },
+  {
+   "source": "Marital",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "pc",
+   "run": "stability_ca2018"
+  }
+ ]
+}
