@@ -1,0 +1,639 @@
+{
+ "meta": {
+  "rows": 195665,
+  "seed": 245,
+  "variables": [
+   "Sex",
+   "Race",
+   "Age",
+   "Birthplace",
+   "Education",
+   "Marital",
+   "ClassWorker",
+   "Occupation",
+   "Hours",
+   "Income",
+   "English",
+   "Citizenship",
+   "Veteran",
+   "Disability",
+   "WeeksWorked"
+  ],
+  "data": "ACSIncome CA 2018, full + extra PUMS person vars",
+  "test": "gsq",
+  "alpha": 0.0001,
+  "depth": 2,
+  "background_knowledge": true
+ },
+ "edges": [
+  {
+   "source": "Sex",
+   "target": "Education",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Sex",
+   "target": "Marital",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Sex",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Sex",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Sex",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Sex",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Sex",
+   "target": "Citizenship",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Sex",
+   "target": "Veteran",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Sex",
+   "target": "WeeksWorked",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "Education",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "Marital",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "English",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "Citizenship",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Race",
+   "target": "WeeksWorked",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "Education",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "Marital",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "English",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "Citizenship",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "Veteran",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "Disability",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Age",
+   "target": "WeeksWorked",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Education",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Marital",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Birthplace",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Birthplace",
+   "target": "English",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Citizenship",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Education",
+   "target": "Marital",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Education",
+   "target": "ClassWorker",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Education",
+   "target": "Occupation",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Education",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Education",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "English",
+   "target": "Education",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Citizenship",
+   "target": "Education",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Veteran",
+   "target": "Education",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Disability",
+   "target": "Education",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "WeeksWorked",
+   "target": "Education",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Marital",
+   "target": "ClassWorker",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Marital",
+   "target": "Occupation",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Marital",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Marital",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "English",
+   "target": "Marital",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Citizenship",
+   "target": "Marital",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Veteran",
+   "target": "Marital",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Disability",
+   "target": "Marital",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "WeeksWorked",
+   "target": "Marital",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Occupation",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "English",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Citizenship",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Veteran",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Disability",
+   "target": "ClassWorker",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "WeeksWorked",
+   "target": "ClassWorker",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Occupation",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Occupation",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "English",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Citizenship",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Veteran",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Disability",
+   "target": "Occupation",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "WeeksWorked",
+   "target": "Occupation",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Hours",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "English",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Citizenship",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Veteran",
+   "target": "Hours",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Disability",
+   "target": "Hours",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "WeeksWorked",
+   "target": "Hours",
+   "type": "partially_directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "English",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Citizenship",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Veteran",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "WeeksWorked",
+   "target": "Income",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Citizenship",
+   "target": "English",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "English",
+   "target": "Veteran",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "English",
+   "target": "WeeksWorked",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Citizenship",
+   "target": "WeeksWorked",
+   "type": "directed",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Veteran",
+   "target": "Disability",
+   "type": "bidirected",
+   "method": "fci",
+   "run": "expanded_full"
+  },
+  {
+   "source": "Disability",
+   "target": "WeeksWorked",
+   "type": "bidirected",
+   "method": "fci",
+   "run": "expanded_full"
+  }
+ ]
+}

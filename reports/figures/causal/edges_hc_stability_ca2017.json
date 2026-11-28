@@ -1,0 +1,122 @@
+{
+ "meta": {
+  "rows": 25000,
+  "seed": 245,
+  "variables": [
+   "Sex",
+   "Race",
+   "Age",
+   "Birthplace",
+   "Education",
+   "Marital",
+   "ClassWorker",
+   "Occupation",
+   "Hours",
+   "Income"
+  ],
+  "data": "ACSIncome CA 2017, 25k subsample",
+  "background_knowledge": true,
+  "score": "bic-d",
+  "max_indegree": 4
+ },
+ "edges": [
+  {
+   "source": "Age",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Age",
+   "target": "Education",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Age",
+   "target": "Hours",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Age",
+   "target": "Income",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Age",
+   "target": "Marital",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Birthplace",
+   "target": "Education",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Education",
+   "target": "Hours",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Education",
+   "target": "Income",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Education",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Hours",
+   "target": "ClassWorker",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Hours",
+   "target": "Income",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Sex",
+   "target": "Hours",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Sex",
+   "target": "Marital",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  },
+  {
+   "source": "Sex",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2017"
+  }
+ ]
+}

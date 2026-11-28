@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "rows": 25000,
+  "seed": 245,
+  "variables": [
+   "Sex",
+   "Race",
+   "Age",
+   "Birthplace",
+   "Education",
+   "Marital",
+   "ClassWorker",
+   "Occupation",
+   "Hours",
+   "Income"
+  ],
+  "data": "ACSIncome CA 2018, 25k subsample",
+  "score": "bic-d",
+  "background_knowledge": false
+ },
+ "edges": [
+  {
+   "source": "Sex",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Occupation",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Age",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Sex",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Occupation",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Income",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Income",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Income",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Income",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Education",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Age",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Age",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Income",
+   "target": "directed",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Income",
+   "target": "undirected",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "undirected",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Education",
+   "target": "undirected",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Education",
+   "target": "undirected",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "undirected",
+   "type": "undirected",
+   "method": "ges",
+   "run": "orig25k_unconstrained"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "meta": {
+  "rows": 25000,
+  "seed": 245,
+  "variables": [
+   "Sex",
+   "Race",
+   "Age",
+   "Birthplace",
+   "Education",
+   "Marital",
+   "ClassWorker",
+   "Occupation",
+   "Hours",
+   "Income"
+  ],
+  "data": "ACSIncome CA 2018, 25k subsample",
+  "score": "bic-d",
+  "max_indegree": 4,
+  "background_knowledge": true
+ },
+ "edges": [
+  {
+   "source": "Sex",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Sex",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Sex",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Age",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Birthplace",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Education",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Occupation",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Occupation",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Occupation",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Hours",
+   "target": "directed",
+   "type": "undirected",
+   "method": "hc",
+   "run": "orig25k_constrained"
+  }
+ ]
+}
