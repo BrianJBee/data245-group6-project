@@ -104,6 +104,32 @@ def _pobp_region(code: float) -> str:
     return "Oceania / other"
 
 
+# Lower bounds of the Census occupation major groups. OCCP codes change between
+# PUMS vintages (2018 switched to the 2018 SOC), but the major-group code blocks
+# do not, so a range lookup works for every survey year. It returns the major
+# group under each vintage's own SOC: a few detailed occupations change group in
+# 2018, mainly personal care aides (4610, Personal Care, through 2017; 3602,
+# Healthcare Support, in 2018; about 1.7% of CA rows). config/acs_occp_groups.csv
+# lists 2018 codes only (and lacks 1555 and 8000); the loader no longer reads it.
+OCCP_GROUP_BOUNDS = [
+    (0, "MGR"), (500, "BUS"), (800, "FIN"), (1000, "CMM"), (1300, "ENG"),
+    (1600, "SCI"), (2000, "CMS"), (2100, "LGL"), (2200, "EDU"), (2600, "ENT"),
+    (3000, "MED"), (3600, "HLS"), (3700, "PRT"), (4000, "EAT"), (4200, "CLN"),
+    (4300, "PRS"), (4700, "SAL"), (5000, "OFF"), (6000, "FFF"), (6200, "CON"),
+    (6800, "EXT"), (7000, "RPR"), (7700, "PRD"), (9000, "TRN"), (9800, "MIL"),
+    (9900, "UNEMP"),
+]
+
+
+def _occp_group(codes: pd.Series) -> pd.Series:
+    """Map OCCP codes (any survey year) to readable occupation families."""
+    lows = np.array([lo for lo, _ in OCCP_GROUP_BOUNDS])
+    names = np.array([OCCP_GROUP_NAMES[g] for _, g in OCCP_GROUP_BOUNDS])
+    c = codes.astype(int).to_numpy()
+    assert ((c >= 10) & (c <= 9920)).all(), "OCCP code outside 10-9920"
+    return pd.Series(names[np.searchsorted(lows, c, side="right") - 1], index=codes.index)
+
+
 # ------------------------------------------------------------------ loaders
 def _load_adult():
     path = RAW_DIR / "adult.csv"
@@ -156,12 +182,19 @@ def _load_acs(state="CA", year="2018", horizon="1-Year", threshold=50_000):
     df["COW"] = df["COW"].astype(int).map(COW_MAP)
     df["RELP"] = df["RELP"].astype(int).map(RELP_MAP)
     df["SCHL"] = df["SCHL"].astype(int).map(_schl_band)
-    occ = pd.read_csv(CONFIG_DIR / "acs_occp_groups.csv", dtype={"code": int})
-    occ_map = dict(zip(occ["code"], occ["group"].map(OCCP_GROUP_NAMES)))
-    df["OCCP"] = df["OCCP"].astype(int).map(occ_map).fillna("Other / unknown")
+    df["OCCP"] = _occp_group(df["OCCP"])
     df["POBP"] = df["POBP"].astype(int).map(_pobp_region)
-    label = (y.iloc[:, 0].astype(bool) if threshold == 50_000
-             else raw.loc[X.index, "PINCP"] > threshold)
+    if threshold == 50_000:
+        label = y.iloc[:, 0].astype(bool)
+    else:
+        # df_to_pandas returns a fresh 0..n-1 index, so PINCP must come from the
+        # same filtered frame (not raw.loc[X.index]) to stay aligned row for row.
+        from folktables import adult_filter
+        pincp = adult_filter(raw)["PINCP"].reset_index(drop=True)
+        assert len(pincp) == len(X) and ((pincp > 50_000).values == y.iloc[:, 0].astype(bool).values).all()
+        label = pincp > threshold
+    # NB: the Income strings stay ">50K" / "<=50K" as class tokens for any
+    # threshold; cfg["threshold"] and cfg["target_desc"] carry the real cut-off.
     df["Income"] = np.where(label.values, ">50K", "<=50K")
     df = df.rename(columns={
         "AGEP": "Age", "COW": "Class of Worker", "SCHL": "Education",
@@ -176,6 +209,7 @@ def _load_acs(state="CA", year="2018", horizon="1-Year", threshold=50_000):
         categorical_cols=["Class of Worker", "Education", "Marital Status",
                           "Occupation", "Relationship", "Race", "Sex", "Birthplace"],
         target="Income", positive_label=">50K", negative_label="<=50K",
+        threshold=threshold,
         target_desc=f"personal income (PINCP) > ${threshold:,}",
         sensitive_cols=["Sex", "Race"],
         category_orders={"Education": SCHL_ORDER},
