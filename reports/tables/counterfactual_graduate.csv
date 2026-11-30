@@ -1,0 +1,10 @@
+Quantity,Value
+Rows in CA 2018 matching her profile,1023.0
+Share of those rows above $50K (raw),0.45943304007820135
+Model P(>50K) for her profile with a Bachelor's,0.4463850262007697
+"Same job and hours, Education set to Graduate (no information about her income)",0.5866088899282303
+"Women 30-44, do(Bachelor's), job responds",0.5208085319730187
+"Women 30-44, do(Graduate), job responds",0.6717085602099346
+"COUNTERFACTUAL: she earns <=50K with a Bachelor's; had she a graduate degree, job fixed",0.2532877005929995
+"COUNTERFACTUAL: same, occupation and hours respond",0.4417969768101634
+Share of her counterfactual draws that leave Sales/Office,0.6219740287500668

@@ -594,15 +594,15 @@
    "run": "expanded_full"
   },
   {
-   "source": "Citizenship",
-   "target": "English",
+   "source": "English",
+   "target": "Citizenship",
    "type": "directed",
    "method": "fci",
    "run": "expanded_full"
   },
   {
-   "source": "English",
-   "target": "Veteran",
+   "source": "Veteran",
+   "target": "English",
    "type": "directed",
    "method": "fci",
    "run": "expanded_full"

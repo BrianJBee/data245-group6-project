@@ -1,0 +1,291 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+\graphicspath{{../figures/comparison/}{../figures/causal/}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\doop}{\mathit{do}}
+
+\begin{document}
+
+\title{Retiring Adult in Practice: How the Choice of Census Benchmark Changes Measured Sex Disparity in Income Prediction}
+
+\author{\IEEEauthorblockN{Scott Nelson, Brian Bonifacio, and Andrea \todo{surname}}
+\IEEEauthorblockA{DATA 245 Machine Learning Technologies, Group 6\\ San Jos\'e State University}}
+
+\maketitle
+
+\begin{abstract}
+The UCI Adult dataset (1994) is still a default benchmark for income prediction and for fairness studies. We run one fixed classification pipeline on Adult and on five snapshots of its modern replacement, ACSIncome (California 2016--2018, Texas 2018, New York 2018). The measured sex disparity depends strongly on the benchmark: women are 0.37 times as likely as men to carry the positive label in Adult's test set but 0.74 times as likely in California 2018, and the gap in true-positive rate falls from 15 to 6 percentage points. On ACSIncome the model's predicted-positive ratio is within 0.02 of the label ratio, so the disparity in predictions largely mirrors the data, yet women above the threshold are still missed more often than men in every dataset. Texas shows about twice California's gap, while three consecutive California years are indistinguishable, and a California model loses 2.5 points of accuracy in Texas. Five-fold cross-validation on Adult and California 2018 confirms that the difference between the two benchmarks is far larger than split-to-split variation. Causal graphs learned over the same snapshots share seven edges but disagree on what directly drives income, so we estimate education contrasts from counts: graduate-degree holders are about 14 points more likely than bachelor's holders to earn above \$50K after standardizing over demographics, an association we do not claim is causal. We measure how training cost scales, and describe how the pipeline would be deployed as a benchmark-audit tool with drift checks drawn from failures we encountered.
+\end{abstract}
+
+\begin{IEEEkeywords}
+fairness, income prediction, UCI Adult, ACSIncome, distribution shift, causal discovery, deployment monitoring
+\end{IEEEkeywords}
+
+\section{Problem and Importance}
+\textbf{The task.} Given a working adult's census attributes $x$ (age, education, occupation, hours, sex, race and others), predict $y=\mathbf{1}[\text{annual income}>\$50{,}000]$. This is one of the most reused tasks in applied machine learning. Its standard dataset, UCI Adult~\cite{becker1996adult,kohavi1996scaling}, is also the most common benchmark for algorithmic fairness, because it contains sex and race and shows large group differences.
+
+\textbf{Why it matters in practice.} Income classification stands in for a family of real screening decisions: pre-qualifying applicants for credit, targeting means-tested benefits, and segmenting customers. Fairness methods and audit procedures meant for those settings are developed and compared on Adult. If the benchmark misstates how unequal the outcomes are, the methods tuned on it are calibrated to a problem of the wrong size, and an auditor who relies on them can either miss a real disparity or impose a correction that is not needed. Ding et al.~\cite{ding2021retiring} argue that Adult should be retired: it is one extract from 1994, its \$50K threshold has never been adjusted for inflation, and it cannot show how a conclusion varies across places or years. Their \texttt{folktables} package rebuilds the task from the American Community Survey (ACS) as \emph{ACSIncome}, for any U.S.\ state and for survey years 2014--2018.
+
+\textbf{Question.} \emph{Does the picture of prediction quality and sex disparity that Adult gives still hold on modern census data, and how much does it move across states and years?} We hold the modelling pipeline fixed and vary only the data. The answer serves three groups: practitioners choosing a benchmark, auditors deciding whether a result from one state or year can be reused in another, and teams that must keep such an audit running as new census data arrive.
+
+\textbf{Related work.} We follow the data construction of Ding et al.~\cite{ding2021retiring}, who show that fairness interventions behave differently across states. We report the ratio of positive-prediction rates between groups and the difference in true- and false-positive rates (the equalized-odds view of Hardt et al.~\cite{hardt2016equality}); these criteria cannot in general hold together when base rates differ~\cite{barocas2023fairness}. The course text introduces Bayesian networks and conditional independence~\cite{kelleher2015fundamentals}; we learn graph structure with the PC algorithm~\cite{spirtes2000causation} and with BIC-scored search~\cite{schwarz1978estimating,koller2009probabilistic}, and use Pearl's interventional and counterfactual calculus~\cite{pearl2009causality,kusner2017counterfactual}.
+
+\section{Data Understanding}
+\label{sec:data}
+\subsection{Sources}
+\textbf{UCI Adult} holds 48{,}842 records from the March 1994 Current Population Survey with 13 usable features. \textbf{ACSIncome} is built from ACS 1-Year person files; ten features are available: age, weekly work hours, class of worker, education, marital status, occupation, place of birth, relationship, sex and race. We use California (CA) 2016, 2017 and 2018, Texas (TX) 2018 and New York (NY) 2018. The positive class is personal income above \$50{,}000 in both sources. Table~\ref{tab:datasets} shows that the positive rate is 0.25 in Adult and 0.36--0.41 in the ACS snapshots, and that the female-to-male ratio of that rate is 0.36 in Adult against 0.65--0.76 in ACS. Women are 32\% of Adult but 47--49\% of the ACS snapshots.
+
+\begin{table}[t]
+\caption{Datasets, all rows after preparation. $P(Y{=}1)$ is the share above the income threshold, overall and by sex; F/M is the female-to-male ratio of that share. (The model-evaluation tables report the same ratio on the 20\% test split, where it is 0.37 for Adult and 0.74 for CA 2018.)}
+\label{tab:datasets}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/tab_datasets}
+\end{table}
+
+\subsection{Exploration and what it implies for the problem}
+Fig.~\ref{fig:eda} compares the two benchmarks on the features they share. Three observations shape the rest of the study.
+
+\emph{The income signal sits in different features.} In Adult the features most associated with income are relationship and marital status (Cram\'er's $V$ of 0.45 for both), ahead of education (0.36) and occupation (0.35). In CA 2018 the order is reversed: occupation (0.48) and education (0.44) lead, relationship is third (0.36), and marital status falls to 0.27. The strongest categorical signal available to a model is therefore household role in Adult and work and schooling in ACS.
+
+\emph{Adult's household features encode sex.} Relationship and sex have $V=0.65$ in Adult, where the categories include ``Husband'' and ``Wife'', but only 0.09 in ACS. Sex itself is more associated with income in Adult (0.22) than in CA 2018 (0.12). This is why we expect a larger sex disparity in Adult before fitting any model, and why Section~\ref{sec:results-main} separates disparity in the labels from disparity added by the model.
+
+\emph{Education has a steep, monotone gradient in both.} The share above \$50K rises from 6\% (below high school) to 62\% (graduate degree) in Adult and from 12\% to 77\% in CA 2018. The whole curve is shifted upward in ACS because \$50K is worth less in 2018, which motivates the inflation-adjusted control below. The gradient is the association that Sections~\ref{sec:results-causal}--\ref{sec:results-edu} try to interpret causally. Further exploration (class balance, hours, race, correlation heat maps, 16 figures per dataset) is in the baseline notebooks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{eda_adult_vs_acs.pdf}
+\caption{Exploration on the shared features. Left: share earning above \$50K by education level (HS: high school; ``some college'' includes associate degrees). Right: strength of association (Cram\'er's $V$) between each shared categorical feature and the income label.}
+\label{fig:eda}
+\end{figure*}
+
+\subsection{What remains non-comparable}
+Adult and ACSIncome differ in survey instrument, population filter, category definitions and feature set. Differences between them are differences between \emph{benchmarks}, not a clean measurement of social change between 1994 and 2018. All rates are unweighted sample rates.
+
+\section{Data Preparation}
+Each step below was chosen for a stated reason; row counts are in Table~\ref{tab:prep}.
+
+\textbf{Adult cleaning.} 3{,}620 rows (7.4\%) have a missing value: 2{,}809 lack occupation (2{,}799 of them also lack work class) and a further 811 lack only native country. We drop them instead of imputing because occupation is a variable we analyze, so an imputed value would feed an invented category into both the classifier and the association measures; ACSIncome has no missing values after its filter, so dropping also keeps the two sources on the same footing. A further 28 exact duplicates are removed. The drop is not sex-selective: the female share moves from 0.332 to 0.325 and the positive rate from 0.239 to 0.248.
+
+\textbf{ACS filter and coding.} We apply the ACSIncome population rule (age above 16, at least one usual weekly work hour, income above \$100, positive person weight), which keeps 51--52\% of person records, so that our population matches the published benchmark. Numeric PUMS codes are mapped to readable labels, and two features are coarsened: education from 24 attainment codes to eight bands and place of birth to eight regions. Detailed occupation codes are grouped into the Census major occupation groups \emph{by code range}, because the code list changes between survey years while the ranges do not. We found this the hard way: a lookup table that listed only 2018 codes silently left 26\% of 2016 and 2017 rows unclassified (Section~\ref{sec:deploy}).
+
+\textbf{Two controls for comparability.} \emph{Adult, ACS-like features} removes capital gain, capital loss and years of education, which ACSIncome lacks, to test whether Adult's extra features explain its results. \emph{CA 2018 @ \$85K} keeps the CA 2018 rows and split but defines the positive class as income above \$85{,}000, approximately \$50{,}000 of 1994 purchasing power in 2018 dollars by the CPI-U~\cite{bls_cpi}; this brings the positive rate (0.23) close to Adult's.
+
+\textbf{Features for the classifiers.} Data are split 80/20, stratified on the label (seed 42) so that both parts keep the base rate. Numeric features are standardized, which conditions the logistic-regression solver and puts coefficients on one scale; a median imputer is kept in the pipeline as a safeguard for new data. Categorical features are one-hot encoded with unseen categories ignored, so that a model can be scored on a state that contains a category it never saw.
+
+\textbf{Discretization for the causal study.} Structure learning needs every combination of a variable and its parents to be observed often. We therefore use 25{,}000-row samples and coarse levels: four age bands, four hours bands (part-time below 35, standard 35--40, 41--49, 50 and over), five education levels and six occupation groups. Relationship is left out because it records position in the household and has no clear causal ordering relative to income.
+
+\begin{table}[t]
+\caption{Rows kept by each preparation step, and the share of women after it.}
+\label{tab:prep}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/tab_prep}
+\end{table}
+
+\section{Modeling}
+\subsection{Classifiers and their assumptions}
+We first compare five model families from scikit-learn~\cite{pedregosa2011scikit} on Adult and CA 2018 with fixed, untuned settings: logistic regression, a depth-10 decision tree, a 150-tree random forest, 150-stage gradient boosting and a perceptron with hidden layers of 64 and 32 units (Table~\ref{tab:models}). The top four are within 0.006 F1 of each other on CA 2018. For every cross-dataset comparison we then use logistic regression with balanced class weights, because it is deterministic, fast (Section~\ref{sec:complexity}) and was run with the same default settings (L2 penalty, $C=1$) on every dataset, so nothing was tuned in favour of one of them. Sex and race are among the inputs.
+
+The predictive results rest on these assumptions: (A1)~rows are independent draws, although the ACS samples households; (A2)~log-odds are additive in the one-hot features, with no interactions; (A3)~training and test data come from the same population, which holds within a snapshot and is deliberately broken in the transfer test; (A4)~the recorded income is the true label; (A5)~a 0.5 decision threshold with balanced class weights, which raises recall and pushes predicted-positive rates above base rates for both sexes.
+
+\subsection{Standardized education contrasts}
+\label{sec:methods-edu}
+For education levels $a$ and $b$ we compare the positive rate within strata $z$ of age band, sex, race and U.S.\ birth, and average over the strata of people holding either level:
+\begin{equation}
+\Delta_{a,b}=\sum_{z}\bigl(p_{a,z}-p_{b,z}\bigr)\,P(z\mid E\in\{a,b\}),
+\label{eq:std}
+\end{equation}
+where $p_{e,z}=P(Y{=}1\mid E{=}e,Z{=}z)$, using ages 25 and over. ``Graduate'' pools master's, professional and doctoral degrees. (A6)~Equation~\eqref{eq:std} equals a causal effect only if these demographics are the only common causes of education and income, which is not credible, so we describe $\Delta$ as a demographics-adjusted association.
+
+\subsection{Causal structure search}
+On the discretized samples we learn graphs with the PC algorithm ($G^2$ tests, $\alpha=0.01$; \texttt{causal-learn}~\cite{zheng2024causallearn}), which returns an equivalence class, and with greedy hill-climbing on the BIC score with at most four parents per node (\texttt{pgmpy}~\cite{ankan2015pgmpy}), which returns one directed acyclic graph. Both receive the same background knowledge: sex, race, age and birthplace have no parents, and income has no children. (A7)~Both methods assume no hidden common causes and that independences in the data reflect the graph. We fit discrete Bayesian networks on the hill-climbing graph (``learned'') and on that graph plus Education\,$\to$\,Income and Sex\,$\to$\,Income (``augmented''), and query $P(Y{=}1\mid \doop(\text{Education}=e))$ by truncated factorization~\cite{pearl2009causality}.
+
+\subsection{Unit-level counterfactual}
+A Bayesian network does not determine what would have happened to a particular person. For one worked example we add structural assumptions (A8): income is $Y=\mathbf{1}[\eta(\mathrm{pa}_Y)+U>0]$ with logistic noise and $\eta$ a main-effects logistic regression; occupation and hours follow Gumbel-max structural equations~\cite{oberst2019counterfactual} that reproduce their observed conditional frequencies. We condition the noise on the person's observed job and income, set education to Graduate, and recompute downstream variables with the same noise.
+
+\subsection{Computational complexity}
+\label{sec:complexity}
+Let $n$ be the number of rows, $d$ the number of one-hot features and $p$ the number of variables in a graph. Logistic regression costs $O(nd)$ per solver iteration and $O(d)$ per prediction. A decision tree costs about $O(nd\log n)$, a forest of $T$ trees about $O(Tn\sqrt{d}\log n)$ with trees built in parallel, gradient boosting about $O(Mnd\log n)$ for $M$ sequential shallow trees, and the perceptron $O(EnW)$ for $E$ epochs and $W$ weights. Each bootstrap interval costs $B=200$ passes over the test predictions, and Equation~\eqref{eq:std} is one counting pass. PC runs up to $O(p^{2}\binom{p-2}{k})$ independence tests for conditioning sets of size $k$, each a counting pass, so it is exponential in the size of the largest neighbourhood. Hill-climbing evaluates $O(p^{2})$ single-edge changes per step, each a local score computed in $O(n)$.
+
+Table~\ref{tab:scaling} checks these rates empirically on CA 2018. Logistic regression is slightly sub-linear in $n$ (growth rate below 1) and fits 150{,}000 rows in under a second. The random forest is super-linear (about 1.4), as expected from the $n\log n$ term and from trees that grow deeper with more data: at 150{,}000 rows it takes about a minute, roughly 100 times longer than logistic regression, for a gain of 0.006 in F1. This is the reason the five-model comparison caps training at 60{,}000 rows and the reason logistic regression is the model we would deploy. Hill-climbing stays under 2\,s. PC took 6\,s on 25{,}000 rows and ten variables; on all 195{,}665 rows with fifteen variables, a stricter $\alpha=10^{-4}$ and conditioning sets capped at three it took 67\,s, and the FCI variant~\cite{zhang2008completeness} (same $\alpha$, sets capped at two) about 13 minutes, which is why the cross-snapshot study uses hill-climbing and PC on samples.
+
+\begin{table}[t]
+\caption{Measured training time on CA 2018 (median of three runs, four cores). Growth rate is the slope of log time against log rows; 1 means linear.}
+\label{tab:scaling}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_scaling}
+\end{table}
+
+\section{Evaluation}
+\subsection{Protocol}
+For each dataset we report accuracy, F1 for the positive class and ROC-AUC, and by sex the base rate, predicted-positive rate, true-positive rate (TPR) and false-positive rate (FPR). From these we derive the \emph{label ratio} (female base rate over male base rate in the test set), the \emph{prediction ratio} (the same for predicted-positive rates), and the \emph{TPR gap} and \emph{FPR gap} (female minus male). Intervals are 95\% percentile intervals from 200 bootstrap resamples of the test set; split-to-split variation is assessed separately by cross-validation.
+
+\subsection{Model families}
+Table~\ref{tab:models} shows the five-model comparison. Logistic regression, the tree and the forest use balanced class weights; gradient boosting and the perceptron do not, which is why those two have the highest accuracy on Adult without leading on F1 (gradient boosting is second to the forest, the perceptron last): they predict the rare positive class less often. Gradient boosting's edge in AUC on Adult plausibly comes from capital gain and loss, sparse features with thresholds that trees exploit and that ACS lacks; on CA 2018 none of the top four families stands out and only the single tree falls behind, which suggests the signal there is close to additive.
+
+\begin{table}[t]
+\caption{Model families on the two baseline datasets (20\% test split; ACS models trained on a 60{,}000-row stratified subsample; settings fixed, not tuned).}
+\label{tab:models}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_models}
+\end{table}
+
+\subsection{Adult versus ACSIncome}
+\label{sec:results-main}
+Table~\ref{tab:gaps} and Fig.~\ref{fig:adultacs} give the main comparison.
+
+\textbf{The disparity is far larger on Adult, and it is mostly in the labels.} In Adult's test set the label ratio is 0.37; in CA 2018 it is 0.74. The prediction ratios are 0.31 and 0.74. On Adult the prediction ratio is about 0.06 below the label ratio; on every \$50K ACS snapshot it is at most 0.02 below. A study using Adult would report that the model flags men as high earners about three times as often as women; the same pipeline on CA 2018 gives about four to three.
+
+\textbf{Error rates are still unequal everywhere.} The TPR gap is $-0.150$ on Adult and $-0.057$ on CA 2018: among people who really are above the threshold, women are identified less often than men. The interval excludes zero on all eight datasets, so a matching prediction ratio does not mean equal treatment given the true outcome.
+
+\textbf{Feature set.} Removing Adult's extra features lowers F1 from 0.680 to 0.659, and the TPR gap is then $-0.191$, no smaller. The contrast with ACS is not produced by Adult's additional features.
+
+\textbf{Threshold.} At \$85K on the same CA 2018 test rows the label ratio falls from 0.74 to 0.63; the TPR gap is $-0.071$ against $-0.057$, a difference within the intervals. Adjusting the threshold moves ACS toward Adult but closes only part of the distance to 0.37.
+
+\begin{table*}[t]
+\caption{Logistic regression on each dataset: quality and female-versus-male gaps on the test set, with 95\% test-set bootstrap intervals. Ratios are female/male; gaps are female minus male.}
+\label{tab:gaps}
+\centering
+\footnotesize
+\input{generated/tab_gaps}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{adult_vs_acs_sex.pdf}
+\caption{Adult (1994) and ACSIncome CA 2018 under the same pipeline: share above \$50K, share predicted above \$50K, and true-positive rate, by sex (test set).}
+\label{fig:adultacs}
+\end{figure*}
+
+\subsection{States and years}
+\label{sec:results-stateyear}
+Fig.~\ref{fig:gaps} plots the ratios and the TPR gap for every dataset. Across CA 2016, 2017 and 2018 the TPR gap is $-0.066$, $-0.062$ and $-0.057$ and the label ratio 0.74--0.76, with overlapping intervals: three adjacent years show no detectable change in sex disparity. Texas differs clearly, with a TPR gap of $-0.118$ $[-0.135,-0.101]$ and a label ratio of 0.64, against $-0.057$ and 0.74 for California and $-0.065$ and 0.75 for New York in the same year.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{sex_gap_by_dataset.pdf}
+\caption{Female/male ratio of positive rates in the labels and in the model's predictions (left), and true-positive-rate gap (right), with 95\% test-set bootstrap intervals.}
+\label{fig:gaps}
+\end{figure*}
+
+\subsection{Robustness to the train/test split}
+The comparison above uses one split per dataset. Table~\ref{tab:cv} repeats the pipeline under five-fold cross-validation. The single-split values lie within about one standard deviation of the fold means, and the fold-to-fold standard deviation of the TPR gap (0.016 on Adult, 0.009 on CA 2018) is small beside the 0.086 difference between the two benchmarks. The Adult-versus-ACS conclusions do not depend on the split.
+
+\begin{table}[t]
+\caption{Five-fold cross-validation (mean $\pm$ standard deviation over folds) against the single 80/20 split used elsewhere.}
+\label{tab:cv}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_cv}
+\end{table}
+
+\subsection{Transfer of a California model}
+\label{sec:results-transfer}
+Table~\ref{tab:transfer} applies the CA 2018 model unchanged to the other snapshots, with paired bootstrap intervals on the change relative to each snapshot's own model. On CA 2016 and CA 2017 accuracy changes by at most 0.002. On New York it drops by 0.009 and on Texas by 0.025 $[0.022, 0.028]$. In Texas the California model predicts the positive class for 50.2\% of people where Texas's own model predicts 44.0\% and the true rate is 36.5\%: it carries California's higher income level with it. Its TPR gap is 0.063 smaller in magnitude than that of Texas's own model, but this comes with broad over-prediction and should not be read as the transferred model being fairer. Assumption A3 fails across states and holds across adjacent years.
+
+\begin{table*}[t]
+\caption{The CA 2018 model applied to other snapshots, against each snapshot's own model, with 95\% paired test-set bootstrap intervals on the differences.}
+\label{tab:transfer}
+\centering
+\footnotesize
+\input{generated/tab_transfer}
+\end{table*}
+
+\subsection{What a learned causal graph does and does not show}
+\label{sec:results-causal}
+\textbf{Method matters more than data.} On the CA 2018 sample, PC keeps 37 of the 45 variable pairs adjacent, including direct edges from sex, race and education into income; hill-climbing keeps 15 edges and gives income three parents. With 25{,}000 rows nearly every dependence is statistically significant, so the test-based method prunes little, while the BIC penalty prunes hard.
+
+\textbf{A reproducible core, an unstable neighbourhood of Income.} Fig.~\ref{fig:dag} labels each hill-climbing edge with the number of snapshots that contain it. Seven edges appear in all five, and in this graph sex reaches income only through occupation and hours. But Table~\ref{tab:graphs} shows that income's third parent is occupation in three snapshots and education in two, and that the edge between education and occupation points one way in three snapshots and the other way in two. In a 15-resample bootstrap of the CA 2018 sample, Occupation\,$\to$\,Income appears in 10 resamples and Education\,$\to$\,Income in 5. Race has no edges in four of the five graphs; this reflects the BIC penalty, not an absence of racial disparity, since PC retains Race\,$\to$\,Income in every snapshot.
+
+\textbf{Consequence for effect sizes.} Table~\ref{tab:education} (right) gives the bachelor's-versus-high-school contrast under $\doop(\cdot)$ from both networks. The learned network returns values from 0.000 to 0.316 depending on the snapshot; even the augmented network ranges from 0.213 to 0.345, with the low value in CA 2016, the one snapshot whose graph has both Occupation\,$\to$\,Education and Occupation\,$\to$\,Income, so that occupation is adjusted for as a confounder. These swings come from edge choices that the data do not determine. The same holds for sex: if sex has no causes, its total effect equals the raw gap ($-0.11$ to $-0.16$), yet the learned networks return $-0.03$ to $-0.07$ because none contains Sex\,$\to$\,Income. We therefore do not report network-based effect sizes as findings. The FCI runs could not flag hidden confounding on edges into income, because the implementation fixes background-knowledge edges as plain arrows, and we draw no conclusion from them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{dag_ca2018_stability.pdf}
+\caption{Hill-climbing (BIC) graph for CA 2018. Labels give the number of the five snapshots containing the edge; thick edges appear in all five. The red edge is reversed in two snapshots.}
+\label{fig:dag}
+\end{figure}
+
+\begin{table}[t]
+\caption{Hill-climbing graphs per snapshot (25{,}000 rows each). SHD: structural Hamming distance to CA 2018. $J_{\mathrm{PC}}$: Jaccard similarity of the PC skeleton with CA 2018.}
+\label{tab:graphs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/tab_graphs}
+\end{table}
+
+\subsection{Education and the graduate-degree question}
+\label{sec:results-edu}
+Table~\ref{tab:education} (left) gives the count-based contrasts of Equation~\eqref{eq:std} on the full snapshots. Graduate-degree holders are 13.5 to 14.3 percentage points more likely than bachelor's holders to earn above \$50K in the five ACS snapshots, with overlapping intervals, and 12.2 points in Adult. Bachelor's holders are about 35 points more likely than high-school graduates in ACS and 26 points in Adult. The ACS values are stable across states and years, in contrast to the network-based values beside them. They do not show that a graduate degree \emph{raises} income: ability, field of study and family background are unmeasured, the sample contains only employed people, and the outcome is crossing a threshold. At \$85K the graduate contrast is larger (0.162) and the bachelor's contrast smaller (0.280).
+
+\begin{table}[t]
+\caption{Education contrasts in $P(Y{=}1)$. Left: standardized over demographics from counts, full data, 95\% intervals. Right: bachelor's versus high school from the learned and augmented Bayesian networks (25{,}000-row samples).}
+\label{tab:education}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{generated/tab_education}
+\end{table}
+
+\subsection{An illustrative counterfactual}
+\label{sec:results-cf}
+Consider a woman aged 30--44 with a bachelor's degree who works 35--40 hours a week in a sales or office occupation and earns at most \$50K ($Y{=}0$). CA 2018 contains 1{,}023 women with the same age band, degree, occupation group and hours band, 46\% of whom are above the threshold. Under the structural model, a woman of her age with nothing else known has probability 0.52 with a bachelor's degree and 0.67 with a graduate degree when occupation and hours respond. For \emph{her} the answer is lower, because her observed income tells us her unexplained income component is low: 0.25 had she held a graduate degree in the same job, and 0.44 if her occupation and hours respond. Other models that fit the data equally well would give different values; the example illustrates the method and is not a prediction for any person.
+
+\subsection{Reflection on the modelling assumptions}
+A1 (independent rows) is not checked; household clustering would make our intervals somewhat too narrow. A2 (additivity) costs little here: in Table~\ref{tab:models} the best non-linear model gains 0.004 F1 on CA 2018. A3 (same population) is the assumption our results test directly: it holds across adjacent California years and fails for Texas. A5 (balanced weights) is why predicted-positive rates exceed base rates, and why we compare ratios and not levels. A6 and A7 (no unmeasured common causes) are the least defensible; they are the reason every education result is stated as an association and no graph-based effect size is reported. A8 is illustrative by construction.
+
+\section{Deployment}
+\label{sec:deploy}
+\textbf{What would be deployed.} The useful product of this work is not a single classifier but a \emph{benchmark-audit pipeline}: given a state, a survey year and an income threshold, it downloads the person file, applies the preparation of Section~III, fits the logistic model and returns the row of Table~\ref{tab:gaps} with intervals. The loader already takes these three arguments, and the metrics and checks exist as notebook code, so the pipeline would be a command-line or scheduled batch wrapper around them; we have built neither that wrapper nor a hosted service, and the rest of this section is a design. Its users are auditors and practitioners who need the disparity figures for their own state and year.
+
+\textbf{Scalability.} Work divides by state and year, and each unit is independent, so fifty states and several years run in parallel with no shared state. Raw person files would be cached per state-year (the California file has 378{,}817 records). Training is not the bottleneck: logistic regression fits 150{,}000 rows in under a second with slightly sub-linear growth (Table~\ref{tab:scaling}) and scores a thousand rows in about a millisecond, and the 200 bootstrap resamples reuse stored predictions. A random forest would cost roughly 100 times more per unit for a 0.006 gain in F1, which rules it out for a job that is rerun for every state and year. Many simultaneous users would be served from precomputed per-state tables, so request load would not trigger refits.
+
+\textbf{A changing environment.} Three kinds of drift occurred within this project, and each becomes a check that runs before results are published (Table~\ref{tab:monitor}).
+\emph{Coding drift.} The 2018 occupation table left 26\% of 2016 and 2017 rows unmapped, which silently weakened occupation and changed a learned causal graph. The check is the share of rows whose occupation code is missing from the code table in use: against the 2018 table it is 0.3\% or less in the 2018 files and 26\% in the earlier years, so a limit of one percent would have stopped those runs before the range-based grouping replaced the table.
+\emph{Population drift.} A model moved from California to Texas loses 2.5 points of accuracy and predicts high income for six points more of the population than Texas's own model does. The population stability index of each input, computed against the reference snapshot, flags this before any labels are needed; Texas and New York exceed the usual 0.1 warning level on race and birthplace (up to 0.29 and 0.34), while the other California years stay below 0.03 on every input. Models would therefore be fit per state, and a state's model refit when an index crosses the warning level or accuracy on new labelled data falls by more than a point.
+\emph{Label drift.} The positive rate in California rose from 0.381 to 0.411 in two years at a fixed nominal threshold. The threshold is a parameter, updated with the CPI each year, and the label ratio is tracked as the headline quantity: it moved from 0.74 to 0.63 between the nominal and inflation-adjusted thresholds, so reports must state which was used.
+Each annual ACS release reruns the whole pipeline; because adjacent years proved stable, last year's model is a safe fallback while the new one is validated.
+
+\begin{table}[t]
+\caption{Drift checks against the CA 2018 reference. PSI: population stability index of the most-shifted input. Unmapped: share of rows whose occupation code is absent from the 2018 code table. Label ratio and $P(Y{=}1)$ use all rows of each snapshot.}
+\label{tab:monitor}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\input{generated/tab_monitor}
+\end{table}
+
+\section{Discussion}
+\textbf{What the results mean together.} The exploration predicted the main finding: Adult's strongest features are household roles that encode sex, and its labels are far more unequal. The model comparison confirmed it, the cross-validation showed it is not a split artefact, and the two controls showed it is not explained by feature set and only partly by the threshold. The measured sex disparity of an income classifier is largely inherited from the labels, and the labels differ sharply between Adult and modern census data and noticeably between states. Reporting a prediction ratio without the label ratio invites the reader to attribute to the model what is already in the data; reporting only the ratio hides error-rate gaps that persist in every dataset.
+
+\textbf{Why Texas differs.} In Texas the female base rate is 0.07 below California's (0.28 against 0.35) while the male rate is 0.03 below, so the label ratio is lower before any model is fit; we did not investigate the cause, which could lie in industry mix or hours.
+
+\textbf{How the causal study bears on fairness.} In every hill-climbing graph sex reaches income through occupation and hours, which matches the exploration, but the direct edge is present under PC and absent under BIC. Whether disparity is ``explained'' by occupation therefore depends on the algorithm, and we treat the graphs as a description of which dependencies are robust, not as a source of effect sizes.
+
+\textbf{Limitations.} One model family carries the cross-dataset results, and no model was tuned. Rates are unweighted, so they describe the samples and not the populations. Adult and ACSIncome differ in more than date, and our controls address only features and threshold. We study three states and three adjacent years. The \$85K figure is an approximation, and Adult's incomes arguably refer to 1993. Race categories differ between the two sources, so race is compared only within a dataset in our notebooks. Structure search depends on discretization, sample size and background knowledge that we chose.
+
+\section{Conclusion}
+Under one fixed pipeline, UCI Adult and ACSIncome give materially different pictures of sex disparity in income prediction: the female-to-male ratio of positive labels in the test set is 0.37 in Adult and about 0.74 in California, and the true-positive-rate gap is 15 points against 6. Texas differs from California and New York by more than adjacent years differ from one another, and a California model transfers almost unchanged across California years but over-predicts income in Texas. Conclusions drawn on Adult, or on a single state, should not be assumed to hold elsewhere. Learned causal graphs share a small reproducible core but disagree about one of income's parents, so education contrasts are estimated from counts: a stable 14-point advantage of graduate over bachelor's degrees in the chance of exceeding \$50K, which is an adjusted association and not a demonstrated causal effect. The pipeline is cheap enough to rerun for every state and year, with drift checks defined by the failures we met.
+
+\section*{Acknowledgments and Reproducibility}
+The modelling pipeline and plotting helpers were adapted from code written by Nelson, Fridhi and Wagner for an earlier course (LMU CMSI 3300, 2022), reused with instructor approval. An AI coding assistant (Claude Code, Anthropic) was used to write and review analysis code and to draft and edit this report; the authors checked the analyses and are responsible for the content. Code, notebooks and result tables are in the project repository. Every table here is generated by \texttt{make\_tables.py} in \texttt{reports/paper} from CSV files under \texttt{reports/tables}, except Table~\ref{tab:models}, which it builds from the model-comparison files written by the baseline notebooks.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

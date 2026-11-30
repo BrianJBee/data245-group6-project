@@ -128,7 +128,7 @@ $$
 Y \notin \mathrm{An}(V) \;\Rightarrow\; \text{mark at } V \text{ on } V \ast\!-\!\ast Y \text{ is an arrowhead: } V \rightarrow Y \ \text{or}\ V \leftrightarrow Y .
 $$
 
-Note that FCI still allows $\text{Sex} \leftrightarrow V$. Background knowledge rules out reverse causation, not confounding. causal-learn takes these through the `background_knowledge=` argument of `fci`.
+In theory FCI would still allow $\text{Sex} \leftrightarrow V$: background knowledge rules out reverse causation, not confounding. **In practice causal-learn does not do this.** Its `fci_orient_bk` step replaces every edge covered by a forbidden rule with a plain directed edge (tail and arrowhead) before the orientation rules run, so in our runs every edge from a root and every edge into Income is `-->` by construction. The PAGs in notebook 03 therefore cannot show possible confounding on those edges; only the edges among the middle variables carry information about latent confounders.
 
 ## 7. Caveats
 

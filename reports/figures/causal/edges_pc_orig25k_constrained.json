@@ -22,259 +22,259 @@
  "edges": [
   {
    "source": "Sex",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Education",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Sex",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Marital",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Sex",
-   "target": "directed",
-   "type": "undirected",
+   "target": "ClassWorker",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Sex",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Occupation",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Sex",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Hours",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Sex",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Income",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Race",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Education",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Race",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Marital",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Race",
-   "target": "directed",
-   "type": "undirected",
+   "target": "ClassWorker",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Race",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Hours",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Race",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Income",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Age",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Education",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Age",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Marital",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Age",
-   "target": "directed",
-   "type": "undirected",
+   "target": "ClassWorker",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Age",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Occupation",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Age",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Hours",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Age",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Income",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Birthplace",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Education",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Birthplace",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Marital",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Birthplace",
-   "target": "directed",
-   "type": "undirected",
+   "target": "ClassWorker",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Birthplace",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Occupation",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Birthplace",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Hours",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Birthplace",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Income",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Education",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Occupation",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Education",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Income",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Marital",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Occupation",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Marital",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Income",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "ClassWorker",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Occupation",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "ClassWorker",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Income",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Hours",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Occupation",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Occupation",
-   "target": "directed",
-   "type": "undirected",
+   "target": "Income",
+   "type": "directed",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Hours",
-   "target": "directed",
+   "target": "Income",
+   "type": "directed",
+   "method": "pc",
+   "run": "orig25k_constrained"
+  },
+  {
+   "source": "Education",
+   "target": "Marital",
    "type": "undirected",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Education",
-   "target": "undirected",
+   "target": "ClassWorker",
    "type": "undirected",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Education",
-   "target": "undirected",
-   "type": "undirected",
-   "method": "pc",
-   "run": "orig25k_constrained"
-  },
-  {
-   "source": "Education",
-   "target": "undirected",
+   "target": "Hours",
    "type": "undirected",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "Marital",
-   "target": "undirected",
+   "target": "Hours",
    "type": "undirected",
    "method": "pc",
    "run": "orig25k_constrained"
   },
   {
    "source": "ClassWorker",
-   "target": "undirected",
+   "target": "Hours",
    "type": "undirected",
    "method": "pc",
    "run": "orig25k_constrained"

@@ -56,6 +56,13 @@
    "run": "stability_ca2017"
   },
   {
+   "source": "Age",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2017"
+  },
+  {
    "source": "Birthplace",
    "target": "ClassWorker",
    "type": "directed",
