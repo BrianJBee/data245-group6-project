@@ -29,13 +29,6 @@
   },
   {
    "source": "Age",
-   "target": "Education",
-   "type": "directed",
-   "method": "hc",
-   "run": "stability_ca2016"
-  },
-  {
-   "source": "Age",
    "target": "Hours",
    "type": "directed",
    "method": "hc",
@@ -63,14 +56,7 @@
    "run": "stability_ca2016"
   },
   {
-   "source": "Education",
-   "target": "Income",
-   "type": "directed",
-   "method": "hc",
-   "run": "stability_ca2016"
-  },
-  {
-   "source": "Education",
+   "source": "Birthplace",
    "target": "Occupation",
    "type": "directed",
    "method": "hc",
@@ -78,14 +64,28 @@
   },
   {
    "source": "Hours",
+   "target": "Income",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2016"
+  },
+  {
+   "source": "Marital",
+   "target": "Occupation",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2016"
+  },
+  {
+   "source": "Occupation",
    "target": "ClassWorker",
    "type": "directed",
    "method": "hc",
    "run": "stability_ca2016"
   },
   {
-   "source": "Hours",
-   "target": "Income",
+   "source": "Occupation",
+   "target": "Education",
    "type": "directed",
    "method": "hc",
    "run": "stability_ca2016"
@@ -93,6 +93,13 @@
   {
    "source": "Occupation",
    "target": "Hours",
+   "type": "directed",
+   "method": "hc",
+   "run": "stability_ca2016"
+  },
+  {
+   "source": "Occupation",
+   "target": "Income",
    "type": "directed",
    "method": "hc",
    "run": "stability_ca2016"

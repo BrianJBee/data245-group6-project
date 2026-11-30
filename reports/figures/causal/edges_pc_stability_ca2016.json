@@ -106,13 +106,6 @@
   },
   {
    "source": "ClassWorker",
-   "target": "Hours",
-   "type": "directed",
-   "method": "pc",
-   "run": "stability_ca2016"
-  },
-  {
-   "source": "ClassWorker",
    "target": "Income",
    "type": "directed",
    "method": "pc",
@@ -121,13 +114,6 @@
   {
    "source": "ClassWorker",
    "target": "Occupation",
-   "type": "directed",
-   "method": "pc",
-   "run": "stability_ca2016"
-  },
-  {
-   "source": "Education",
-   "target": "Hours",
    "type": "directed",
    "method": "pc",
    "run": "stability_ca2016"
@@ -154,8 +140,8 @@
    "run": "stability_ca2016"
   },
   {
-   "source": "Marital",
-   "target": "Hours",
+   "source": "Hours",
+   "target": "Occupation",
    "type": "directed",
    "method": "pc",
    "run": "stability_ca2016"
@@ -170,13 +156,6 @@
   {
    "source": "Marital",
    "target": "Occupation",
-   "type": "directed",
-   "method": "pc",
-   "run": "stability_ca2016"
-  },
-  {
-   "source": "Occupation",
-   "target": "Hours",
    "type": "directed",
    "method": "pc",
    "run": "stability_ca2016"
@@ -262,6 +241,13 @@
    "source": "Sex",
    "target": "Occupation",
    "type": "directed",
+   "method": "pc",
+   "run": "stability_ca2016"
+  },
+  {
+   "source": "ClassWorker",
+   "target": "Hours",
+   "type": "undirected",
    "method": "pc",
    "run": "stability_ca2016"
   },
@@ -274,7 +260,21 @@
   },
   {
    "source": "Education",
+   "target": "Hours",
+   "type": "undirected",
+   "method": "pc",
+   "run": "stability_ca2016"
+  },
+  {
+   "source": "Education",
    "target": "Marital",
+   "type": "undirected",
+   "method": "pc",
+   "run": "stability_ca2016"
+  },
+  {
+   "source": "Marital",
+   "target": "Hours",
    "type": "undirected",
    "method": "pc",
    "run": "stability_ca2016"

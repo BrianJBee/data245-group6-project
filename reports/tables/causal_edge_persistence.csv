@@ -1,0 +1,24 @@
+Edge,Count,Share,Datasets
+Age -> Hours,5,1.0,"CA 2018, CA 2017, CA 2016, TX 2018, NY 2018"
+Age -> Income,5,1.0,"CA 2018, CA 2017, CA 2016, TX 2018, NY 2018"
+Age -> Marital,5,1.0,"CA 2018, CA 2017, CA 2016, TX 2018, NY 2018"
+Hours -> Income,5,1.0,"CA 2018, CA 2017, CA 2016, TX 2018, NY 2018"
+Occupation -> Hours,5,1.0,"CA 2018, CA 2017, CA 2016, TX 2018, NY 2018"
+Sex -> Hours,5,1.0,"CA 2018, CA 2017, CA 2016, TX 2018, NY 2018"
+Sex -> Occupation,5,1.0,"CA 2018, CA 2017, CA 2016, TX 2018, NY 2018"
+Age -> ClassWorker,4,0.8,"CA 2018, CA 2017, CA 2016, NY 2018"
+Birthplace -> Education,4,0.8,"CA 2018, CA 2017, CA 2016, TX 2018"
+Occupation -> ClassWorker,4,0.8,"CA 2018, CA 2017, CA 2016, TX 2018"
+Sex -> Marital,4,0.8,"CA 2018, CA 2017, CA 2016, TX 2018"
+Age -> Education,3,0.6,"CA 2018, TX 2018, NY 2018"
+Education -> Occupation,3,0.6,"CA 2018, TX 2018, NY 2018"
+Occupation -> Income,3,0.6,"CA 2018, CA 2016, TX 2018"
+Birthplace -> Occupation,2,0.4,"CA 2017, CA 2016"
+Education -> Income,2,0.4,"CA 2017, NY 2018"
+Hours -> ClassWorker,2,0.4,"TX 2018, NY 2018"
+Marital -> Occupation,2,0.4,"CA 2017, CA 2016"
+Occupation -> Education,2,0.4,"CA 2017, CA 2016"
+Birthplace -> Marital,1,0.2,CA 2018
+Hours -> Marital,1,0.2,TX 2018
+Race -> Education,1,0.2,NY 2018
+Race -> Marital,1,0.2,NY 2018

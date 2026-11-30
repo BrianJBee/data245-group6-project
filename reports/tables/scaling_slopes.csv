@@ -1,0 +1,4 @@
+Model,Fit slope,"Predict s per 1,000 rows (150k model)"
+Logistic regression,0.8731041386141664,0.0011884186747789665
+Random forest (150 trees),1.376686955656107,0.010864826386935141
+"Hill-climbing (BIC, 10 variables)",0.5078167509924494,

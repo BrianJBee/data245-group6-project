@@ -16,3 +16,7 @@ dependencies:
     - folktables
     - ucimlrepo
     - papermill
+    # causal notebooks (03, 04); versions the committed outputs were produced with
+    - pgmpy==1.1.2
+    - causal-learn==0.1.4.8
+    - networkx

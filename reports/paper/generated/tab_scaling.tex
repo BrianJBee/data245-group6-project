@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{Fit time (s) at $n$ rows} & Growth & Predict \\
+\cmidrule(lr){2-4}
+Model & 10k & 50k & 150k & rate & (ms/1k rows) \\
+\midrule
+Logistic regression & 0.06 & 0.22 & 0.70 & 0.87 & 1.2 \\
+Random forest & 1.59 & 13.48 & 66.82 & 1.38 & 10.9 \\
+Hill-climbing & 0.40 & 0.70 & 1.63 & 0.51 & -- \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,6 @@
+Dataset,HC dir Jaccard vs CA18,HC skel Jaccard vs CA18,HC SHD vs CA18,PC skel Jaccard vs CA18,PC CPDAG SHD vs CA18,Same HC Income parents?,HC Income parents
+CA 2018,1.0,1.0,0,1.0,0,True,"Age, Hours, Occupation"
+CA 2017,0.579,0.667,7,1.0,4,False,"Age, Education, Hours"
+CA 2016,0.667,0.765,5,1.0,0,True,"Age, Hours, Occupation"
+TX 2018,0.765,0.765,4,0.921,8,True,"Age, Hours, Occupation"
+NY 2018,0.526,0.526,9,0.947,8,False,"Age, Education, Hours"

@@ -154,13 +154,6 @@
    "run": "stability_tx2018"
   },
   {
-   "source": "Hours",
-   "target": "Occupation",
-   "type": "directed",
-   "method": "pc",
-   "run": "stability_tx2018"
-  },
-  {
    "source": "Marital",
    "target": "ClassWorker",
    "type": "directed",
@@ -184,6 +177,13 @@
   {
    "source": "Marital",
    "target": "Occupation",
+   "type": "directed",
+   "method": "pc",
+   "run": "stability_tx2018"
+  },
+  {
+   "source": "Occupation",
+   "target": "Hours",
    "type": "directed",
    "method": "pc",
    "run": "stability_tx2018"
